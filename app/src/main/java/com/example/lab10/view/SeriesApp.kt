@@ -1,4 +1,4 @@
-package com.tecsup.lab10.view
+package com.example.lab10.view
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,26 +32,22 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.lab10.data.SerieApiService
-import com.example.lab10.view.ContenidoSerieEliminar
-import com.example.lab10.view.ContenidoSeriesListado
-import com.tecsup.lab10.data.SerieApiService
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 @Composable
 fun SeriesApp() {
-    val urlBase = "http://10.0.2.2:8000/" // o tu IP si usarás un dispositivo externo
+    val urlBase = "http://161.132.49.139:8000/"
     val retrofit = Retrofit.Builder().baseUrl(urlBase)
         .addConverterFactory(GsonConverterFactory.create()).build()
     val servicio = retrofit.create(SerieApiService::class.java)
     val navController = rememberNavController()
 
     Scaffold(
-        modifier = Modifier.padding(top = 40.dp),
-        topBar = { BarraSuperior() },
+        topBar =    { BarraSuperior() },
         bottomBar = { BarraInferior(navController) },
         floatingActionButton = { BotonFAB(navController, servicio) },
-        content = { paddingValues -> Contenido(paddingValues, navController, servicio) }
+        content =   { paddingValues -> Contenido(paddingValues, navController, servicio) }
     )
 }
 
@@ -128,16 +124,16 @@ fun Contenido(
             composable("inicio") { ScreenInicio() }
             composable("series") { ContenidoSeriesListado(navController, servicio) }
             composable("serieNuevo") {
-                ContenidoSerieEditar(navController, servicio, 0)
+                ContenidoSerieEditar(navController, servicio, 0 )
             }
             composable("serieVer/{id}", arguments = listOf(
-                navArgument("id") { type = NavType.IntType }
-            )) {
+                navArgument("id") { type = NavType.IntType} )
+            ) {
                 ContenidoSerieEditar(navController, servicio, it.arguments!!.getInt("id"))
             }
             composable("serieDel/{id}", arguments = listOf(
-                navArgument("id") { type = NavType.IntType }
-            )) {
+                navArgument("id") { type = NavType.IntType} )
+            ) {
                 ContenidoSerieEliminar(navController, servicio, it.arguments!!.getInt("id"))
             }
         }
